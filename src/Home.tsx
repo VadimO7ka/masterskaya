@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { formatDate, loadHome, type Workshop } from './workshops'
 
 export function WorkshopCard({ item, actions }: { item: Workshop; actions?: React.ReactNode }) {
@@ -27,9 +28,10 @@ export function Home() {
       </dl>}
     </section>
     <section className="section" id="upcoming">
-      <div className="section-head"><h2>Ближайшие занятия</h2></div>
+      <div className="section-head"><h2>Ближайшие занятия</h2><Link to="/workshops">Все занятия →</Link></div>
       {items === null ? <p role="status" className="notice">Загрузка…</p> :
-        upcoming.length ? <div className="card-grid">{upcoming.slice(0, 3).map(item => <WorkshopCard key={item.id} item={item} />)}</div> :
+        upcoming.length ? <div className="card-grid">{upcoming.slice(0, 3).map(item => <WorkshopCard key={item.id} item={item}
+          actions={<Link to={`/workshops/${item.id}`}>Карточка</Link>} />)}</div> :
           <p className="notice">В календаре пока нет ближайших занятий.</p>}
     </section>
   </>
