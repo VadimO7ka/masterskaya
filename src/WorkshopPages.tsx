@@ -14,7 +14,7 @@ export function WorkshopDetail() {
   const { id } = useParams()
   const item = seedWorkshops().find(workshop => workshop.id === id)
   return <section className="page">
-    <Link to="/workshops">← Все занятия</Link>
+    <Link to="/workshops">Назад к занятиям</Link>
     <PageHeader title={item?.title ?? 'Занятие не найдено'} />
     {item && <><p>{item.description}</p><p>{formatDate(item.date)} · {item.capacity} мест</p>
       <Link to={`/workshops/${item.id}/edit`}>Редактировать занятие</Link></>}

@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 
 export function Layout() {
   return <>
-    <header><div className="shell bar"><Link className="brand" to="/"><i aria-hidden="true" />Мастерская</Link>
+    <header><div className="shell bar"><Link className="brand" to="/">Мастерская</Link>
       <nav aria-label="Основное меню">
         <NavLink to="/" end>Главная</NavLink>
         <NavLink to="/workshops">Занятия</NavLink>

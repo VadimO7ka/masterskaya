@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { formatDate, loadHome, type Workshop } from './workshops'
+import { categories, formatDate, loadHome, type Category, type Workshop } from './workshops'
 
 export function WorkshopCard({ item, actions }: { item: Workshop; actions?: React.ReactNode }) {
   return <article className="workshop-card">
@@ -12,27 +12,35 @@ export function WorkshopCard({ item, actions }: { item: Workshop; actions?: Reac
 
 export function Home() {
   const [items, setItems] = useState<Workshop[] | null>(null)
+  const [category, setCategory] = useState<Category | ''>('')
   useEffect(() => {
     let active = true
     loadHome().then(value => { if (active) setItems(value) })
     return () => { active = false }
   }, [])
   const upcoming = items?.filter(item => item.status === 'Запланировано') ?? []
+  const visible = upcoming.filter(item => !category || item.category === category).slice(0, 3)
   return <>
-    <section className="hero">
-      <div><h1>Календарь<br />мастер-классов</h1><p>Расписание творческой студии, места и карточки занятий.</p></div>
-      {items && <dl className="summary">
-        <div><dt>В календаре</dt><dd>{items.length}</dd></div>
-        <div><dt>Предстоит</dt><dd>{upcoming.length}</dd></div>
-        <div><dt>Мест на ближайших занятиях</dt><dd>{upcoming.reduce((sum, item) => sum + item.capacity, 0)}</dd></div>
-      </dl>}
-    </section>
+    <h1>Календарь мастер-классов</h1>
+    {items && <p className="summary">
+      Всего занятий: {items.length}. Запланировано: {upcoming.length}. Мест: {upcoming.reduce((sum, item) => sum + item.capacity, 0)}.
+    </p>}
     <section className="section" id="upcoming">
-      <div className="section-head"><h2>Ближайшие занятия</h2><Link to="/workshops">Все занятия →</Link></div>
+      <div className="section-head">
+        <h2>Ближайшие занятия</h2>
+        <label className="category-filter">
+          Направление
+          <select value={category} disabled={items === null}
+            onChange={event => setCategory(event.target.value as Category | '')}>
+            <option value="">Все направления</option>
+            {categories.map(value => <option key={value}>{value}</option>)}
+          </select>
+        </label>
+      </div>
       {items === null ? <p role="status" className="notice">Загрузка…</p> :
-        upcoming.length ? <div className="card-grid">{upcoming.slice(0, 3).map(item => <WorkshopCard key={item.id} item={item}
+        visible.length ? <div className="card-grid">{visible.map(item => <WorkshopCard key={item.id} item={item}
           actions={<Link to={`/workshops/${item.id}`}>Карточка</Link>} />)}</div> :
-          <p className="notice">В календаре пока нет ближайших занятий.</p>}
+          <p className="notice">По этому направлению пока нет ближайших занятий.</p>}
     </section>
   </>
 }
