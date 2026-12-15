@@ -24,7 +24,7 @@ h2 { margin: 0 0 12px; font-size: 21px; }
 .workshop-detail h1 { margin: 0 0 8px; }
 .workshop-detail p { margin: 0 0 10px; }
 .workshop-detail .description { margin-top: 12px; }
-.category { display: inline-block; padding: 1px 6px; border-radius: 4px; color: #355841; background: #eaf0e9; }
+.category { color: #555; }
 .category-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; }
 .category-filter select { font: inherit; padding: 5px 7px; color: inherit; background: white; border: 1px solid #aaa; border-radius: 4px; }
 .category-filter select:focus-visible { outline: 2px solid #24518a; outline-offset: 2px; }
