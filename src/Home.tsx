@@ -18,14 +18,10 @@ export function Home() {
   }, [])
   const upcoming = items?.filter(item => item.status === 'Запланировано') ?? []
   return <>
-    <section className="hero">
-      <div><h1>Календарь<br />мастер-классов</h1><p>Расписание творческой студии, места и карточки занятий.</p></div>
-      {items && <dl className="summary">
-        <div><dt>В календаре</dt><dd>{items.length}</dd></div>
-        <div><dt>Предстоит</dt><dd>{upcoming.length}</dd></div>
-        <div><dt>Мест на ближайших занятиях</dt><dd>{upcoming.reduce((sum, item) => sum + item.capacity, 0)}</dd></div>
-      </dl>}
-    </section>
+    <h1>Календарь мастер-классов</h1>
+    {items && <p className="summary">
+      Всего занятий: {items.length}. Запланировано: {upcoming.length}. Мест: {upcoming.reduce((sum, item) => sum + item.capacity, 0)}.
+    </p>}
     <section className="section" id="upcoming">
       <div className="section-head"><h2>Ближайшие занятия</h2></div>
       {items === null ? <p role="status" className="notice">Загрузка…</p> :
